@@ -1,0 +1,7 @@
+<section class="flex flex-grow gap-2 mt-2">
+    <!-- Se emite el valor al hacer click en el botón o al presionar enter al componente padre -->
+    <input [value]="initialValue()" (keyup)="inputValue.set(txtSearch.value)" (keyup.enter)="value.emit(txtSearch.value)" type="text" class="input input-bordered mr-2 w-56" placeholder="{{placeholder()}}" autofocus #txtSearch>
+
+    <button (click)="value.emit(txtSearch.value)"  class="btn btn-primary">Buscar</button>
+
+</section>

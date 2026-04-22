@@ -1,0 +1,13 @@
+<h2 class="text-xl font-bold mt-2 mb-3">Selecione la región</h2>
+<div class="flex flex-row">
+    @for(region of regions; track region){
+        <button class="btn mr-2" [class.btn-primary]="region === selectedRegion()" (click)="selectRegion(region)">{{region}}</button>
+    }
+</div>
+
+
+<country-list [countries]="countryResource.value() ?? []"
+              [errorMessage]="countryResource.error()"
+              [isEmpty]="countryResource.value()?.length === 0"
+              [isLoading]="countryResource.isLoading()"></country-list>
+
